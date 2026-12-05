@@ -124,8 +124,9 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     img.save(out_dir / "entry.png", format="PNG")
     img.save(out_dir / "entry.jpg", format="JPEG", quality=88)
-    # Also keep a copy next to main.py for review (same bytes).
-    img.save(HERE / "entry.jpg", format="JPEG", quality=88)
+    # NOTE (2026-12-05 fix): do NOT save a copy next to main.py — in the
+    # grader the repository is mounted read-only at /bot, so writing there
+    # fails and the whole run exits 1. Output goes to /output only.
 
     # Validate the output, like the 3 December v2 revision did.
     for name in ("entry.png", "entry.jpg"):
